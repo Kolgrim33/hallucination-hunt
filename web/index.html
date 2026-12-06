@@ -3,48 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mopane University — Hallucination Hunt</title>
+  <title>Hallucination Hunt — Mopane University Policy Verifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">MU</div>
-      <div>
-        <h1>Hallucination Hunt</h1>
-        <p class="subtitle">Mopane University 2026 Policy &amp; Amendments Claim Verifier</p>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <svg class="brand-seal" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="7" fill="#164e3a" stroke="#113d2d" stroke-width="1.5" />
+          <text x="11" y="29" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="700" fill="#fdfcfa">§</text>
+          <path d="M25 25 L28.5 28.5 L35 20.5" fill="none" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Hallucination Hunt</h1>
+          <p class="masthead-sub">Mopane University 2026 · Policy &amp; Amendments Claim Verifier</p>
+        </div>
+      </div>
+
+      <div class="masthead-controls">
+        <span class="status-tag status-amendments" id="amendments-pill">12 Senate Amendments Active</span>
+        <button class="btn btn-outline" id="open-config-btn" type="button">
+          <span class="status-dot" id="caimex-dot" aria-hidden="true"></span>
+          <span id="caimex-status-label">Local Mode · Connect CAIMEX</span>
+        </button>
       </div>
     </div>
 
-    <div class="topbar-actions">
-      <span class="pill pill-amendments" id="amendments-pill" title="Amendments Register overrides base policies">
-        12 Amendments Active
-      </span>
-      <button class="btn btn-config" id="open-config-btn" type="button">
-        <span class="dot" id="caimex-dot"></span>
-        <span id="caimex-status-label">CAIMEX Settings</span>
-      </button>
-    </div>
+    <nav class="nav-strip" role="tablist" aria-label="Workspace sections">
+      <div class="nav-inner">
+        <button class="nav-tab active" data-tab="checker" role="tab" aria-selected="true" type="button">Live Checker</button>
+        <button class="nav-tab" data-tab="amendments" role="tab" aria-selected="false" type="button">Amendments Register <span class="tab-count">12</span></button>
+        <button class="nav-tab" data-tab="policies" role="tab" aria-selected="false" type="button">Policy Handbook <span class="tab-count">112</span></button>
+        <button class="nav-tab" data-tab="benchmark" role="tab" aria-selected="false" type="button">Practice Benchmark <span class="tab-count">84</span></button>
+      </div>
+    </nav>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="checker" type="button">Live Claim Checker</button>
-    <button class="tab" data-tab="amendments" type="button">Amendments Register (12)</button>
-    <button class="tab" data-tab="policies" type="button">Policy Handbook (112 Clauses)</button>
-    <button class="tab" data-tab="benchmark" type="button">Practice Benchmark (84 Claims)</button>
-  </nav>
-
-  <main class="container">
-    <!-- TAB 1: LIVE CHECKER (JUDGE SCREEN) -->
+  <main class="workspace">
+    <!-- TAB 1: LIVE CHECKER -->
     <section class="tab-panel active" id="tab-checker">
-      <div class="card input-card">
-        <div class="card-header">
+      <div class="composer">
+        <div class="composer-head">
           <div>
-            <h2>Paste AI Answer or Any Policy Sentence</h2>
-            <p class="hint">Splits into individual claims, applies the 2026 Amendments Register, and verifies each claim with its exact clause number.</p>
+            <h2>Verify Policy Claims</h2>
+            <p class="lead">Paste any sentence or AI-generated answer. Each claim is checked against all 14 policies with the 2026 Amendments Register applied.</p>
           </div>
-          <div class="mode-select-wrap">
-            <label for="verify-mode">Engine:</label>
+          <div class="field-inline">
+            <label for="verify-mode">Engine</label>
             <select id="verify-mode">
               <option value="auto" selected>Auto (CAIMEX if key set)</option>
               <option value="caimex">CAIMEX AI Only</option>
@@ -53,141 +62,134 @@
           </div>
         </div>
 
-        <div class="presets-bar">
-          <span class="presets-label">Quick Demo Tests:</span>
-          <button class="chip" data-preset="amended" type="button">Amendments Trap (Superseded)</button>
-          <button class="chip" data-preset="misattributed" type="button">Wrong Section Trap (Misattributed)</button>
-          <button class="chip" data-preset="mixed" type="button">Mixed: True + Wrong Value + Invented</button>
-          <select id="practice-select" aria-label="Load a practice item">
-            <option value="">Load Practice Item (P-001 – P-020)...</option>
+        <div class="toolbar">
+          <span class="toolbar-label">Sample Tests</span>
+          <button class="preset-btn" data-preset="amended" type="button">Amendments Trap</button>
+          <button class="preset-btn" data-preset="misattributed" type="button">Wrong Section Trap</button>
+          <button class="preset-btn" data-preset="mixed" type="button">Mixed Hallucinations</button>
+          <select id="practice-select" class="practice-picker" aria-label="Load an official practice item">
+            <option value="">Load Practice Item (P-001 – P-020)…</option>
           </select>
         </div>
 
+        <label class="sr-only" for="input-text">Text to verify</label>
         <textarea
           id="input-text"
           rows="5"
-          placeholder="Paste an AI-written answer or type any claim about Mopane University's policies... (Ctrl+Enter to verify)"
+          placeholder="Paste an AI-written answer or type any claim about Mopane University's policies…"
         ></textarea>
 
-        <div class="input-footer">
-          <div class="shortcut-hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to verify instantly</div>
-          <div class="btn-group">
-            <button class="btn btn-secondary" id="clear-btn" type="button">Clear</button>
+        <div class="composer-foot">
+          <p class="shortcut-note">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to verify</p>
+          <div class="action-row">
+            <button class="btn btn-ghost" id="clear-btn" type="button">Clear</button>
             <button class="btn btn-primary" id="verify-btn" type="button">Check Claims</button>
           </div>
         </div>
       </div>
 
-      <div id="warning-banner" class="banner banner-warn hidden"></div>
-      <div id="error-banner" class="banner banner-error hidden"></div>
+      <div id="warning-banner" class="notice notice-warn hidden" role="status"></div>
+      <div id="error-banner" class="notice notice-error hidden" role="alert"></div>
 
-      <!-- SUMMARY & TELEMETRY -->
-      <div id="results-section" class="hidden">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Claims Checked</span>
-            <strong class="stat-val" id="stat-total">0</strong>
+      <!-- AUDIT LEDGER RESULTS -->
+      <div id="results-section" class="results-wrap hidden">
+        <div class="summary-strip" aria-label="Verification summary">
+          <div class="metric-cell">
+            <span class="metric-label">Claims Checked</span>
+            <strong class="metric-value" id="stat-total">0</strong>
           </div>
-          <div class="stat-card stat-true">
-            <span class="stat-label">TRUE (Backed)</span>
-            <strong class="stat-val" id="stat-true">0</strong>
+          <div class="metric-cell">
+            <span class="metric-label">Supported (TRUE)</span>
+            <strong class="metric-value metric-true" id="stat-true">0</strong>
           </div>
-          <div class="stat-card stat-false">
-            <span class="stat-label">FALSE (Hallucinated)</span>
-            <strong class="stat-val" id="stat-false">0</strong>
+          <div class="metric-cell">
+            <span class="metric-label">Hallucinated (FALSE)</span>
+            <strong class="metric-value metric-false" id="stat-false">0</strong>
           </div>
-          <div class="stat-card">
-            <span class="stat-label">Speed &amp; Efficiency</span>
-            <strong class="stat-val-sm" id="stat-perf">—</strong>
-            <span class="stat-sub" id="stat-engine">—</span>
+          <div class="metric-cell metric-wide">
+            <span class="metric-label">Runtime &amp; Engine</span>
+            <strong class="metric-meta" id="stat-perf">—</strong>
+            <span class="metric-sub" id="stat-engine">—</span>
           </div>
         </div>
 
-        <div class="claims-list" id="claims-list"></div>
+        <div class="ledger" id="claims-list"></div>
       </div>
     </section>
 
     <!-- TAB 2: AMENDMENTS REGISTER -->
     <section class="tab-panel" id="tab-amendments">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Senate Amendments Register 2026</h2>
-            <p class="hint">Where a base policy and this register differ, the Amendments Register prevails. All 12 amendments are compiled into the active knowledge base automatically.</p>
-          </div>
-        </div>
-        <div class="amendments-grid" id="amendments-list"></div>
+      <div class="section-head">
+        <h2>Senate Amendments Register 2026</h2>
+        <p class="lead">Where a base policy and this register differ, the Amendments Register prevails. All 12 amendments below are compiled into the active knowledge base automatically.</p>
       </div>
+      <div class="amendments-grid" id="amendments-list"></div>
     </section>
 
     <!-- TAB 3: POLICY HANDBOOK -->
     <section class="tab-panel" id="tab-policies">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Mopane University Policy Handbook (Effective 2026)</h2>
-            <p class="hint">Search across all 14 policies (112 numbered clauses). Amended clauses show both the active effective wording and the superseded original wording.</p>
-          </div>
-        </div>
-        <div class="search-bar">
-          <input type="text" id="policy-search" placeholder="Search clauses (e.g., 'tuition refund', 'CCTV', 'bursary', '2.4', 'A12')..." />
-          <button class="btn btn-primary" id="policy-search-btn" type="button">Search</button>
-          <button class="btn btn-secondary" id="policy-reset-btn" type="button">Show All</button>
-        </div>
-        <div class="clauses-list" id="policies-list"></div>
+      <div class="section-head">
+        <h2>Effective Policy Handbook (2026)</h2>
+        <p class="lead">Search all 14 Mopane University policies (112 numbered clauses). Amended clauses display both the active effective rule and the superseded wording.</p>
       </div>
+      <div class="search-row">
+        <label class="sr-only" for="policy-search">Search policy clauses</label>
+        <input type="text" id="policy-search" placeholder="Search clauses (e.g. tuition refund, CCTV, bursary, 2.4, A12)…" />
+        <button class="btn btn-primary" id="policy-search-btn" type="button">Search</button>
+        <button class="btn btn-ghost" id="policy-reset-btn" type="button">Show All</button>
+      </div>
+      <div class="clause-ledger" id="policies-list"></div>
     </section>
 
     <!-- TAB 4: PRACTICE BENCHMARK -->
     <section class="tab-panel" id="tab-benchmark">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Practice Set Evaluation (20 Answers · 84 Labeled Claims)</h2>
-            <p class="hint">Evaluates verdict accuracy, clause citation validity, and hallucination error-type detection across all 20 practice answers.</p>
-          </div>
-          <div class="btn-group">
-            <select id="bench-mode">
-              <option value="local" selected>Local Deterministic (Instant)</option>
-              <option value="auto">Auto (CAIMEX if key set)</option>
-              <option value="caimex">CAIMEX AI Only</option>
-            </select>
-            <button class="btn btn-primary" id="run-bench-btn" type="button">Run Benchmark</button>
-          </div>
+      <div class="section-head section-head-row">
+        <div>
+          <h2>Official Practice Benchmark</h2>
+          <p class="lead">Scores the verifier across all 20 practice answers (84 ground-truth claims) for verdict accuracy, clause citations, and error categories.</p>
         </div>
-        <div id="benchmark-output" class="bench-placeholder">
-          Click <strong>Run Benchmark</strong> to score the verifier live across all 84 ground-truth claims.
+        <div class="action-row">
+          <label class="sr-only" for="bench-mode">Benchmark engine mode</label>
+          <select id="bench-mode">
+            <option value="local" selected>Local Deterministic (Instant)</option>
+            <option value="auto">Auto (CAIMEX if key set)</option>
+            <option value="caimex">CAIMEX AI Only</option>
+          </select>
+          <button class="btn btn-primary" id="run-bench-btn" type="button">Run Benchmark</button>
         </div>
+      </div>
+      <div id="benchmark-output" class="empty-state">
+        Select a mode and click <strong>Run Benchmark</strong> to score all 84 ground-truth claims live.
       </div>
     </section>
   </main>
 
-  <!-- CAIMEX CONFIG MODAL -->
+  <!-- CAIMEX SETTINGS DIALOG -->
   <div class="modal-backdrop hidden" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-title">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="config-title">CAIMEX AI Configuration</h3>
-        <button class="icon-btn" id="close-config-btn" type="button" aria-label="Close">&times;</button>
+      <div class="modal-head">
+        <h3 id="config-title">CAIMEX API Configuration</h3>
+        <button class="close-btn" id="close-config-btn" type="button" aria-label="Close dialog">&times;</button>
       </div>
-      <p class="hint">
-        CAIMEX uses an OpenAI-compatible API endpoint. Paste your competition API key below (stored in memory for this session, or set <code>CAIMEX_API_KEY</code> in <code>.env</code>).
+      <p class="lead">
+        CAIMEX uses an OpenAI-compatible API. Paste your competition API key below (stored in memory for this session, or set <code>CAIMEX_API_KEY</code> in <code>.env</code>).
       </p>
-      <div class="form-group">
+      <div class="form-field">
         <label for="cfg-api-key">CAIMEX API Key</label>
-        <input type="password" id="cfg-api-key" placeholder="sk-... (leave blank to keep current)" autocomplete="off" />
-        <small id="cfg-key-status" class="hint"></small>
+        <input type="password" id="cfg-api-key" placeholder="Enter key (leave blank to keep current)" autocomplete="off" />
+        <p id="cfg-key-status" class="field-help"></p>
       </div>
-      <div class="form-group">
-        <label for="cfg-base-url">CAIMEX Base URL</label>
+      <div class="form-field">
+        <label for="cfg-base-url">Base URL</label>
         <input type="text" id="cfg-base-url" value="https://api.caimex.ai/v1" />
       </div>
-      <div class="form-group">
+      <div class="form-field">
         <label for="cfg-model">Model</label>
-        <input type="text" id="cfg-model" value="caimex/auto" placeholder="e.g. caimex/auto" />
+        <input type="text" id="cfg-model" value="caimex/auto" placeholder="caimex/auto" />
       </div>
-      <div id="cfg-test-result" class="banner hidden"></div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" id="test-config-btn" type="button">Test Connection</button>
+      <div id="cfg-test-result" class="notice hidden"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="test-config-btn" type="button">Test Connection</button>
         <button class="btn btn-primary" id="save-config-btn" type="button">Save Settings</button>
       </div>
     </div>
